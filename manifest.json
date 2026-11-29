@@ -2,7 +2,7 @@
     "id": "module-template",
     "uuid": "cc810afb-4fe6-5ef7-8f0b-e23676e01db3",
     "name": "module.module.template.name",
-    "version": "1.0.21",
+    "version": "1.0.22",
     "class": "extension",
     "template": true,
     "coreApiVersion": "v1",
@@ -44,7 +44,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "8474304a389035c2767678ddcb38737422f4eb217c9b7fd2ec4af4f04bd5f1f1"
+            "sha256": "efefefccdaa4e16f6223742c8aa49b1227a8f450d1c83274377a4490299b65ff"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -196,7 +196,7 @@
         },
         {
             "path": "api/tests/module-structure.test.js",
-            "sha256": "45cd21b2b31873c1831e52e3a1cfe97c5e52318bd99cb18ded73d21c9c74c83b"
+            "sha256": "41296f85eb85d87e338955bd7ba22b0117a09f6f6b0681266a8e4de67849b8e2"
         },
         {
             "path": "api/tests/store.test.js",
@@ -284,11 +284,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "2c16e276a9e9292ec634d48e18cd7d2f3ab9d57c2097942dd13e3be3f2456dcf"
+            "sha256": "7ef25af1cfcb8927ab6e9b7762c5e7235a5518c49479c1d9483b89e44ba63c09"
         },
         {
             "path": "package.json",
-            "sha256": "753eac1d594b206f9a7cd17f5db104f27e97c39d4f5ac1a75a1779f5609600ec"
+            "sha256": "abd172fcd9a5b5b30ee47684f4d7cf8687c439a0206c432aa6e2727ee15a3477"
         },
         {
             "path": "routes.json",
@@ -344,7 +344,7 @@
         },
         {
             "path": "tooling/scripts/lint-readable.mjs",
-            "sha256": "fff2e006b2709345baafe18b4147c00541cd3f83d78ff113bb82032f2abcb45f"
+            "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
         },
         {
             "path": "ui/app.js",
@@ -356,19 +356,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "6965d7153dc2d4b1a86cf5ac8258638954dd385026f3641b8c6488260e54b770"
+            "sha256": "f42799ac6e4e055de6842c4ffb81f2fc4625f691911ed9d6d0c9a41a0c07bcfe"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "ea50e2ab02cb99fad354e0908fc546eb19c609115f0ef5934a1e0ff7316e5fd2"
+            "sha256": "e76404ebd4ba0aa7b4fc9b9ab177d5ad76d2110cd5a084d432fb714665c59dfc"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "d00210ba6f7ef6d1780b7e5ff0e8588a55b2b7608eded3de74cfc9f78c1db689"
+            "sha256": "3057ed4e456813e02a1945c76b821c5d613f7b7b8d60bb182991709a36eab2ca"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "b387ebb482444bc96ac74d2b29834c78579be7ddbbf0fec353addd24dd559318"
+            "sha256": "b9a9da09093618bd341eb8538183ff3f2f365827e88053bcc5cb956471065155"
         },
         {
             "path": "ui/navbar.js",
