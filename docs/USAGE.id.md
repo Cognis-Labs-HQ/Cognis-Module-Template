@@ -8,13 +8,20 @@ Administrator harus memasang dan mengaktifkan modul. Masuk sebelum membuka halam
 
 ## Contoh
 
-Buka /showcase, masukkan label item, lalu kirim formulir. Buka kembali daftar untuk melihat item tersimpan.
+1. Aktifkan Module Template dan masuk dengan akun biasa.
+2. Buka `/showcase`, masukkan `Latihan membaca` sebagai judul lalu kirim. Panjang judul setelah spasi tepi dihapus harus 1–120 karakter.
+3. Segarkan daftar atau buka kembali halaman. Item tersimpan muncul untuk akun yang sama, terbaru lebih dahulu. Akun lain melihat itemnya sendiri.
 
-- Buka `/showcase` setelah modul diaktifkan untuk memakai UI page composer yang dilokalkan.
-- Jalankan `cognisctl modules:module-template:list` untuk memakai API terautentikasi yang sama melalui CLI.
-- Gunakan `module-template:listItems` melalui `ctx`, bukan dengan mengimpor internal modul.
-- Perluas alur `module-template:listItems` melalui tahap bernama yang dapat dilepas.
-- Nonaktifkan lalu aktifkan kembali modul untuk memverifikasi registrasi tercakup dapat diulang.
+CLI memakai API dengan cakupan akun yang sama:
+
+```sh
+cognisctl modules:module-template:create Latihan membaca
+cognisctl modules:module-template:list
+```
+
+Pembuatan mengembalikan ID baru dan judul. Perintah daftar hanya membaca item tersimpan, bukan memasukkan data contoh.
+
+Untuk membuat produk baru, buat repositori dari templat GitHub ini. Tetapkan UUID produk baru, ganti ID modul, terjemahan, metadata, dan gambar, serta pertahankan kontrak host yang didokumentasikan. Jalankan `npm install`, `npm test`, `npm run lint`, dan `npm run check:docs` di checkout tersebut. Setelah perubahan paket terakhir, jalankan `npm run manifest:hashes` dan `npm run check:manifest`. Jangan mengubah UUID produk yang sudah ada saat memperbarui.
 
 ## Hasil yang Diharapkan
 

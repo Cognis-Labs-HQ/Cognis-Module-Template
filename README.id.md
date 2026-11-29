@@ -4,7 +4,9 @@ Contoh yang dapat dipasang untuk membuat ekstensi Cognis dengan data dan antarmu
 
 ## Yang Dapat Anda Lakukan
 
-Buka halaman contoh, tambahkan item, lalu periksa daftar tersimpan. Pengembang dapat memakai contoh yang sama untuk membuat modul sendiri.
+- Buat item contoh berjudul dan baca daftar tersimpan milik Anda.
+- Bandingkan hasil peramban dan perintah terpasang untuk akun yang sama.
+- Pengembang dapat membuat produk baru dari repositori ini serta memperluas contoh penyimpanan per akun, lokalisasi, dan integrasi siklus hidup yang berfungsi.
 
 ## Sebelum Memulai
 

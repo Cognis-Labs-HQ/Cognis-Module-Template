@@ -8,13 +8,20 @@
 
 ## 使用例
 
-/showcase を開き、項目名を入力してフォームを送信します。一覧を開き直して保存結果を確認します。
+1. Module Templateを有効にして、通常のアカウントでログインします。
+2. `/showcase` を開き、項目のタイトルに「読書練習」と入力して送信します。前後の空白を除いた長さは1～120文字です。
+3. 一覧を更新するかページを開き直します。同じアカウントの一覧に新しい順で保存済み項目が表示され、別のアカウントにはそのアカウントの項目が表示されます。
 
-- モジュールを有効化した後に `/showcase` を開き、ローカライズ済みの Page Composer UI を使用します。
-- `cognisctl modules:module-template:list` を実行し、CLI から同じ認証済み API を使用します。
-- モジュール内部をインポートせず、`ctx` を通して `module-template:listItems` を解決します。
-- 名前付きで削除可能なステージから `module-template:listItems` フローを拡張します。
-- モジュールを無効化して再度有効化し、スコープ付き登録の再現性を確認します。
+CLIでも同じアカウント単位のAPIを使用します。
+
+```sh
+cognisctl modules:module-template:create 読書練習
+cognisctl modules:module-template:list
+```
+
+作成時は生成されたIDとタイトルが返ります。一覧取得は保存済み項目を読み取り、サンプルを挿入しません。
+
+新しい製品を作る場合は、このGitHubテンプレートからリポジトリを作成します。製品固有の新しいUUIDを設定し、モジュールID、翻訳、メタデータ、画像を置き換えて、公開されたホスト契約を維持してください。チェックアウト内で `npm install`、`npm test`、`npm run lint`、`npm run check:docs` を実行します。最後のパッケージ変更後に `npm run manifest:hashes` と `npm run check:manifest` を実行します。更新時に既存製品のUUIDを変更してはいけません。
 
 ## 期待される結果
 

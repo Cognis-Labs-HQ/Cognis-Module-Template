@@ -4,7 +4,9 @@ An installable example for creating a Cognis extension with its own data and int
 
 ## What You Can Do
 
-Open the showcase, add an example item and inspect the saved list. Developers can use the same example to build their own module.
+- Create a titled example item and read your own saved list.
+- Compare browser and installed-command results for the same account.
+- Developers can create a new product from this repository and extend a working example of account-scoped storage, localization and lifecycle integration.
 
 ## Before You Start
 

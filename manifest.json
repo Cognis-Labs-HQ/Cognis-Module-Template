@@ -2,7 +2,7 @@
     "id": "module-template",
     "uuid": "cc810afb-4fe6-5ef7-8f0b-e23676e01db3",
     "name": "module.module.template.name",
-    "version": "1.0.19",
+    "version": "1.0.20",
     "class": "extension",
     "template": true,
     "coreApiVersion": "v1",
@@ -44,7 +44,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "a35b221879a2275ca7be93b9c50d5e3dcb085e36e5ed7921597f1d81b55346e6"
+            "sha256": "6422455e7fd9b0a24d0458a848c8ee8b7a0f1043106555aa56a3df730013c027"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -116,19 +116,19 @@
         },
         {
             "path": "README.de.md",
-            "sha256": "8e9879349a63dee21bb165bf6e69a43c6f284a8a2bb6f42d302b5b65c590947d"
+            "sha256": "435a3e901d8972c2d25fe7d66f670c52ecec71a2d05407e591f106d2183ff78c"
         },
         {
             "path": "README.en.md",
-            "sha256": "cc225114cecf1a348269937be77c6adad74b4c6f192d4624cf7f24518ff12f8b"
+            "sha256": "42f7c83a709a753461db7bf1108a91de73c91ea82b597b567ed2f2848107b1d9"
         },
         {
             "path": "README.id.md",
-            "sha256": "f5e79efde9a85b95c74d0352afe77b218f5ddb40f9ef1d9c5f52da2694b0a8a1"
+            "sha256": "f939e75f7c0736b04dc775cd7f15a2a1f78b115e183aa7db0d33b9fb11fecb5a"
         },
         {
             "path": "README.ja.md",
-            "sha256": "8017b674f75fcd63b3dba8dd414824eef15fd4ec98631c4ede8130b712f2162a"
+            "sha256": "7fc3c0697e3cca401078f4442af83ec6c63fd915de9adf84ed916829c7ac2082"
         },
         {
             "path": "api/index.js",
@@ -155,12 +155,20 @@
             "sha256": "d1fa1c443d97ec4815903afce8ba56e223a4ee28ff2a50bf7d52b9445e0944b5"
         },
         {
+            "path": "api/tests/documentation-content.test.js",
+            "sha256": "f135881a10789fb50857b1d8e4ebf3b36d4f13d5d7c071dc5248f456887cb53e"
+        },
+        {
             "path": "api/tests/documentation-convention.test.js",
             "sha256": "375a23806de49bf8b0ea0a86715efd4ef9444e8826f0be9e09f3a1c5f1a99279"
         },
         {
             "path": "api/tests/documentation-layout.test.js",
             "sha256": "47099d8fee13cc8ebd0f219f4d9ca7a36706a48606e39e9f22a38b9e66ec103e"
+        },
+        {
+            "path": "api/tests/fixtures/documentation-content.json",
+            "sha256": "7343773012afa38cfdff150e001811f0accbef84f4cb96ab145f1499d6760193"
         },
         {
             "path": "api/tests/fixtures/documentation.js",
@@ -224,59 +232,59 @@
         },
         {
             "path": "docs/README.de.md",
-            "sha256": "b2c060dc8badc0cd413af043c81f2351a3a29358dd9ebdaaf6a467e2e696eff3"
+            "sha256": "055c6f39f2bac3aa484fe6db9b657801661e701b21803c8a0b0ad6dd4f120419"
         },
         {
             "path": "docs/README.en.md",
-            "sha256": "a988bb78e452d99c60f797e102f43c72c39430d5f1b70d63ca3f4d2a866e76f0"
+            "sha256": "cbdb14723cc3c20291c8f2420d600673c02df5c713c3a15070c144fd2124bdad"
         },
         {
             "path": "docs/README.id.md",
-            "sha256": "37fae58b3c127156bc671d260b9046020a5f24660baab4105402e5a8a4b4e7a0"
+            "sha256": "6342677ba6c340a610922a5fc1634ffb6a2844981a9d69825ceca90030a58f31"
         },
         {
             "path": "docs/README.ja.md",
-            "sha256": "ccac220d0b0fa89bfc1e0f767ab69a17fe895db9e71b8e301f738600f8f94c5a"
+            "sha256": "1b908aadf6360881ce7037097b534f6dd30c63a19b719ca089950ad68d3be180"
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "d7e18fabea1c96aeffe07d9e17623ddd89fc280d0fdb5824cda11c4af1bbae26"
+            "sha256": "772e94949c3487f59eac07795df70deb32d8b885a1ea05627b143c0a8445e0d9"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "e5d06fc8f64a307172693f2929580b1375af92e46c658a92a1e6c2e240ad316c"
+            "sha256": "ddf4ac79e75da60c4d1852aff38783029a268b508d37ee0e4e2987c6c3c06a33"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "2abf15396610bedf5e751e4dead8ed4131552f82d4aaaf4c002baa7552dff89a"
+            "sha256": "b2405fe06904d9a7be30f852b253eee583801ef6781a71818d9b6b3cdafc1d34"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "071460798bdafea4fae8135039e05aea249ac9bd696bba7e6d22b3370a55c93c"
+            "sha256": "94afecf99fc129c6b7d7d3fcd910fada9a7342d3b4ce264ff6c59672ff2d5518"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "7f79c2db9f9994f26a230d5dd9841f681776bb8ae54a4fac41e24882e6aa7dd6"
+            "sha256": "db9e14e7ace46fd3a0c8135557656142edb9a0d5c0b40ba985f7e4489a2f6fdf"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "91baaa5a8d4557fd37285de0377f4fbdcfe70a917be1204798326301ac319e7a"
+            "sha256": "4704e2971185651d9d9e4c4e93f3b0acc0ec8cb47c9d9b6f969d39cb1d88f7af"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "5eef62af5ff934533bfff6dbbca3c7d427b001c9c44a436dae9ff72a3b799019"
+            "sha256": "2961f2e073cca4c4667320fbdcb08a06045202e2ad2e6036158e05094ca85b62"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "66b707731903a6652333206945fdd6612f9bbccb2d47e65546f6abbf43c803dd"
+            "sha256": "812b6e70f969eba630f24ad72ec7b019426a5be98a095350a94faf3b66333ce3"
         },
         {
             "path": "package-lock.json",
-            "sha256": "348864cac981ddca75a20980df0cdfeae703cb50f01d3507a92a5c86bd3667d3"
+            "sha256": "a43ed3c7fac8b08f15bafb44ec17da5f6f668ea3bf5d67708f81353418ebbbe5"
         },
         {
             "path": "package.json",
-            "sha256": "1f0fc3cc62b84e1586dfa77100183f32349b179b7654e3041c8497cb64a18e1b"
+            "sha256": "0e9aec53066a4df7b20695db7f93009413a54c907f3c55da06beb0993e369178"
         },
         {
             "path": "routes.json",
@@ -292,7 +300,7 @@
         },
         {
             "path": "scripts/reuse/documentation/content.js",
-            "sha256": "dc713f8700502a5a86844e10e12249c0686263f54bfa1a232decccd0e98be277"
+            "sha256": "6c3b908aa8b13d825a4b5a6a139f9c6ceb5715b452beef16801a7e6ffe9ba82b"
         },
         {
             "path": "scripts/reuse/documentation/markdown-layout.js",

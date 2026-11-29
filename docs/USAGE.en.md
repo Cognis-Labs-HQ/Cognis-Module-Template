@@ -8,13 +8,20 @@ An administrator must install and enable the module. Sign in before opening the 
 
 ## Examples
 
-Open /showcase, enter an item label and submit the form. Reopen the list to inspect the saved item.
+1. Enable Module Template and sign in with a normal account.
+2. Open `/showcase`, enter `Reading practice` as an item title and submit. Titles must contain 1–120 characters after trimming.
+3. Refresh the list or reopen the page. The saved item appears in the same account's list, newest first. Another account sees its own items.
 
-- Open `/showcase` after enabling the module to use its localized page-composer UI.
-- Run `cognisctl modules:module-template:list` to consume the same authenticated API through the CLI.
-- Resolve `module-template:listItems` through `ctx` instead of importing module internals.
-- Extend the `module-template:listItems` flow through a named, removable stage.
-- Disable and re-enable the module to verify that scoped registrations are repeatable.
+The CLI uses the same account-scoped API:
+
+```sh
+cognisctl modules:module-template:create Reading practice
+cognisctl modules:module-template:list
+```
+
+Creation returns a generated item ID and the title. Listing reads stored items; it does not insert sample data.
+
+To start a new product, create a repository from this GitHub template. Assign that product a new UUID, replace module IDs, translations, metadata and artwork, and preserve the documented host contracts. Run `npm install`, `npm test`, `npm run lint` and `npm run check:docs` inside that checkout. After the final packaged edit, run `npm run manifest:hashes` and `npm run check:manifest`. Never change an established product UUID during an update.
 
 ## Expected Results
 

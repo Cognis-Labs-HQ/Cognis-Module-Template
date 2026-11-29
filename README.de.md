@@ -4,7 +4,9 @@ Ein installierbares Beispiel zum Erstellen einer Cognis-Erweiterung mit eigenen 
 
 ## Möglichkeiten
 
-Öffnen Sie die Beispielseite, fügen Sie einen Eintrag hinzu und prüfen Sie die gespeicherte Liste. Entwickler können daraus ein eigenes Modul erstellen.
+- Einen benannten Beispieleintrag erstellen und die eigene gespeicherte Liste lesen.
+- Browser und installierte Befehle für dasselbe Konto vergleichen.
+- Entwickler können daraus ein neues Produkt erstellen und ein funktionierendes Beispiel für kontogebundene Speicherung, Übersetzung und Lebenszyklus erweitern.
 
 ## Vor dem Start
 

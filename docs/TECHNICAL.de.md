@@ -1,76 +1,33 @@
 # Technische Referenz
 
-Öffentliche Schnittstellen, Konfiguration und Lebenszyklus von Modulvorlage.
+Module Template implementiert eine kontogebundene Liste mit Composer-Seite, authentifizierter API, installierten Befehlen und gestuften Speicherabläufen. Der Code ist der ausführbare Ausgangspunkt für ein neues externes Modul.
 
 ## Schnittstellen
 
-Erstellen Sie jedes neue externe Cognis-Modul aus diesem Repository. Das installierbare Beispiel zeigt UI, API, Datenbank, CLI, Fähigkeiten, Flows, Lokalisierung, Lebenszyklustests und Paketintegrität. Ersetzen Sie Beispielidentität und Inhalte, behalten Sie Beitragsstandard und Prüfungen.
+`/showcase` lädt Formular und Liste in der gewählten Sprache für angemeldete Nutzer. `GET /api/v1/modules/module-template/items` liefert `{data: [{id, title, createdAt}]}` für das authentifizierte Konto, neueste zuerst. `POST` auf dieselbe Route nimmt `{title}` an und liefert `201` mit `{data: {id, title, ownerId}}`.
+
+Die ctx-Fähigkeit `module-template:listItems(ownerId)` nutzt denselben Dienst; der Aufrufer übergibt eine verifizierte Kontoidentität. `module-template:listItems` und `module-template:createItems` führen `validate`, `execute` und `present` aus. Titel werden beschnitten und müssen 1–120 Zeichen enthalten. Ungültiges JSON, Körperform, Größe oder Titel liefert `400`, fehlende Identität `403`, unerwartete Fehler ein sicheres `500`. JSON ist auf 16 KiB begrenzt.
+
+### Syntax installierter Befehle
+
+```text
+cognisctl modules:module-template:list
+cognisctl modules:module-template:create <title>
+```
 
 ## Konfiguration
 
-Die Beispielseite besitzt kein Modulpräferenzformular. Ihr Datenspeicher nutzt den injizierten `db:executor`; `requires` und `requiresCapabilities` definieren Installationsvoraussetzungen. Neue Produkte ersetzen die Beispielidentität einmal und behalten ihre eigene UUID.
-
-### API, Daten und Konfiguration
-
-- Validieren, normalisieren, authentifizieren und autorisieren Sie an der Grenze vor der Geschäftslogik. Antworten verwenden stabile Fehler ohne interne Details.
-- Speicherzugriff bleibt hinter `ctx`-Executors und moduleigenen Stores; Abfragen sind parametrisiert und Schemaobjekte namensräumlich getrennt. Keine konkreten Treiber importieren.
-- Erfinden Sie kein Ergebnislimit, wenn der Aufrufer keines angibt. Explizite Limits werden validiert, nicht still begrenzt.
-- Nutzen Sie Manifest-`ui.preferences` und die Modulkonfigurations-API statt einer zweiten Einstellungsseite. Konfiguration übersteht Deaktivierung/Neustart; gespeicherte Passwörter werden nie zurückgegeben.
-- Benutzerspezifische Geheimnisse gehören in den Host-Keyring. IDs und Geheimnisse entstehen mit Web Crypto oder Node Crypto, nie mit `Math.random()`.
-- Protokollieren Sie Zustandsänderungen als `info`, abgefangene Fehler als `error` mit sicheren strukturierten Daten und unbehandelte Fehler als fatal. Beabsichtigte Fallbacks bleiben nie still.
-
-### Freigabe-Checkliste
-
-1. Prüfen Sie Abhängigkeits-UUIDs, erforderliche Capabilities, Routenzugriff, Metadaten, Übersetzungen, Artwork und Geheimnisbehandlung.
-2. Synchronisieren Sie bei Vertrags-, Code-, Schema- oder API-Änderungen Manifest-, Paket- und Lockfile-Version.
-3. Führen Sie `npm install`, `npm run lint` und `npm test` aus.
-4. Führen Sie nach der letzten ausgelieferten Dateiänderung `npm run manifest:hashes`, danach `npm run check:manifest` und `git diff --check` aus.
-5. Fügen Sie bei Nicht-Vorlagenmodulen vier lokalisierte `docs/changelog/<branch>.<lang>.md` hinzu und vervollständigen Sie deren Commit-Provenienz ohne Changelog-Digests.
-
-Jedes neue externe Modul beginnt mit dieser Vorlage. Einmalig eine eigene Produkt-UUID erzeugen, Beispielmetadaten und Namensräume ersetzen, AGENTS.md und Prüfwerkzeuge behalten. Domänenrouten liegen in `api/routes/<domain>/`, Styles in `ui/styles/`, Markup in `ui/templates/` und Release-Notizen in `docs/changelog/`. API-Lese- und Schreibaktionen durchlaufen registrierte Stufen; Browserseiten nutzen Page Composer und begrenzte Navigation.
-
-Einstiegspunkte und Bildziele müssen reguläre Dateien innerhalb des Checkouts sein, auch nach Pfadauflösung. Diese Ziele werden vor Inventar-Hashes geprüft. Entwicklerdokumente beschreiben öffentliche Verträge und verweisen für Veröffentlichungsmetadaten auf Manifeste. Veröffentlichte Flow-Stage-IDs bleiben erhalten. `mountWhenDirect(mount)` liefert das Navigations-AbortSignal des Hosts; es wird nach asynchroner Initialisierung vor der Erstellung von UI-Ressourcen geprüft.
+Das Beispiel hat kein Administrator-Präferenzformular. `auth:requireAuth` und `db:executor` sind erforderlich; das Manifest deklariert außerdem Browserfähigkeiten für Composer, Navigation, Protokollierung und Toasts. `module_template_items` speichert `id`, `title`, `owner_id` und `created_at` über den Host-Datenbankexecutor. UUIDs werden kryptografisch erzeugt.
 
 ## Verhalten
 
-Die Beispielseite deklariert `gridSize: { default: [12, 4], min: [4, 3], max: "full" }`, um die verfügbare Inhaltszeile bei unterschiedlichen Bildschirmgrößen zu füllen. Der Host-Composer steuert die Anordnung auf schmalen Bildschirmen und das Inhaltswachstum. Der Seitenkontext liefert einen lokalisierten Titel und eine einleitende Unterzeile. Abgeleitete Module wählen zu ihrem Inhalt passende Standard- und Mindestmaße und behalten den Layoutvertrag des Hosts bei.
+`bootstrap.js` registriert UI, API und Listenfähigkeit im Modulbereich. Vor jeder Speicheraktion wird das Schema initialisiert. Die einzelne angeheftete Composer-Karte nutzt `max: "full"`; responsive Anordnung, Schriftgröße und Thema gehören dem Composer. Jede Einbindung bricht die vorherige ab, übernimmt das Host-Seitensignal und beendet Anfragen/Listener beim Verlassen. Erfolgreiche Erstellung lädt die Liste neu und zeigt einen übersetzten Toast.
 
-Die folgenden Regeln bündeln den Core-Laufzeitvertrag und in benachbarten Cognis-Modulen bewährte Muster.
-
-### Repository- und Manifestvertrag
-
-- Ein Repository liefert genau ein Modul. `manifest.json`, `package.json`, `routes.json` und `bootstrap.js` bleiben im Stammverzeichnis.
-- Bewahren Sie die UUID dauerhaft und verwenden Sie UUIDs für erforderliche Komponenten. Manifest-, Paket- und Lockfile-Version bleiben synchron.
-- Deklarieren Sie exakte repository-relative Einstiegspunkte und Assets. `routes.json` bleibt ein Array und `package.json` ein ES-Modul-Paket.
-- Setzen Sie `ui.stringsBaseUrl`, verwenden Sie kleingeschriebene, punktgetrennte Lokalisierungsschlüssel und halten Sie Deutsch, Englisch, Indonesisch und Japanisch schlüsselgleich.
-- Deklarieren Sie nur erforderliche Routen, Capabilities, Abhängigkeiten und Rechte. Erzeugen Sie `manifest.files` zuletzt neu. Manifest, `docs/changelog/`, der optionale Kompatibilitätsalias `README.md` im Stammverzeichnis sowie alle symbolischen Links und anderen nicht regulären Einträge bleiben ausgeschlossen. Lokalisierte README-Dateien bleiben reguläre Paketdateien.
-
-### Isolation und Lebenszyklus
-
-- `bootstrap.js` orchestriert jede Host-Integration über das bereichsgebundene `ctx`; Feature-Implementierung und Cognis-interne Importe gehören nicht hinein.
-- Capabilities sind neutrale Verträge. Nicht privilegierte Module stellen beigetragenen Capability- und Flow-IDs ihre Manifest-ID voran; doppelpunktgetrennte Segmente verwenden camelCase. Optionale Komponenten werden per Capability erkannt.
-- Wesentliche Orchestrierung verwendet benannte Flows und stabile, entfernbare Stufen. Routen validieren und koordinieren; Capabilities führen anbieterspezifische Arbeit aus.
-- Ein Disposer oder `teardownModule` entfernt ungebundene Timer, Listener, Sockets und Skripte. `uninstallModule(ctx, { deleteContent })` erhält externe Inhalte, sofern deren Löschung nicht ausdrücklich verlangt wurde.
-- Prüfen Sie Installation, Aktivieren–Deaktivieren–Aktivieren und Deinstallation. Keine Route, Asset-Registrierung, UI-Erweiterung, Capability oder Flow-Stufe darf über einen Zyklus hinaus bestehen.
-
-### UI und Host-Eigentum
-
-- Erstellen Sie Seiten mit dem Host-Page-Composer und navigieren Sie über den Host-Router. Links dienen der Navigation, Schaltflächen Aktionen.
-- Ein Modul gestaltet nur eigene Nachfahren seines Mount-Roots. Shell, `document.body`, `document.head` und Host-Klassen werden nicht verändert.
-- Beziehen Sie gemeinsame UI-Bausteine und Stile über `ui:reuse`; laden Sie Laufzeitskripte über `ui:resourceLoader` und geben Sie Handles frei.
-- Nutzen Sie Host-Verträge für Toasts, Fehler-/Entscheidungsdialoge, Zeitstempel, Theme, Schrift, Avatar und Fokus. Keine Browserdialoge, Reload-Navigation, beliebigen Statusknoten, CSS-Kommentare oder kopierten Host-Stile.
-- Lokalisieren Sie sichtbare und barrierefreie Texte in allen vier XML-Paketen. Bevorzugen Sie themefähige SVGs gegenüber Emoji und Plattformglyphen.
-
-### Struktur und Qualität
-
-- Server, Browser, CLI, Dokumentation, Daten, Werkzeuge und Artwork gehören jeweils nach `api/`, `ui/`, `cli/`, `docs/`, `data/`, `scripts/` oder `tooling/` und `assets/`.
-- Wirklich schichtweit wiederverwendbarer Code gehört in `reuse/`; Feature-Code bleibt beim Eigentümer. Verzeichnisse `shared`, `utils`, `helpers` und `common` vermeiden.
-- Dateien bleiben kohärent und höchstens 1000 Zeilen lang. Verwenden Sie aussagekräftige Namen, lesbaren Kontrollfluss, hilfreiche Einschränkungskommentare und keine veralteten Kompatibilitätsschichten.
-- Tests laufen eigenständig mit lokalen `ctx`-Fakes und decken öffentliche APIs, Capabilities, Flows, Autorisierung, Lokalisierung, Lebenszyklus und Manifestintegrität ab.
+Deaktivieren entfernt Registrierungen, erhält aber Einträge. `uninstallModule(ctx, {deleteContent})` löscht Moduleinträge nur auf ausdrücklichen Wunsch. Ein abgeleitetes Produkt ersetzt die Vorlagen-UUID einmal und aktualisiert IDs, Namensräume, Grafiken und Metadaten; bei Updates bleibt seine UUID erhalten. Die Vorlage selbst erstellt keine Changelogs; Produkte führen einen lokalisierten Branch-Satz.
 
 ## Sicherheit
 
-Lesen und Schreiben der Beispielseite benötigen Hostauthentifizierung. Einträge liegen ausschließlich im eigenen Speicher über die injizierte Datenbankfähigkeit. Handler validieren Eingaben vor ihren deklarierten Abläufen; das Beispiel gewährt keinen Zugriff auf fremde Moduldaten.
+HTTP-Routen leiten `ownerId` aus verifizierten Claims statt aus Anfragedaten ab; der Speicher filtert Listen nach diesem Besitzer. Fähigkeitsaufrufer sind vertrauenswürdige Serverintegrationen und müssen verifizierte Besitzer übergeben. Abfragen nutzen den injizierten Executor und die eigene Tabelle ohne konkreten Treiber. Angezeigte Titel sind maskiert. Protokolle und sichtbare Fehler verwenden Host-Fähigkeiten.
 
 ## Referenz
 
@@ -78,6 +35,10 @@ Lesen und Schreiben der Beispielseite benötigen Hostauthentifizierung. Einträg
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/bootstrap.js)
 - [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
 
-### Namensprüfung
+- [api/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/index.js)
+- [api/routes/items/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/routes/items/index.js)
+- [api/store.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/store.js)
+- [ui/app.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/ui/app.js)
+- [cli/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/cli/index.js)
 
-`npm test` prüft Bindungsnamen mit dem lokalen Syntaxbaumdetektor einschließlich Bootstrap, Skripten, Tests und Testdaten. Syntaxfehler lassen die Prüfung fehlschlagen. Die Regressionstestfälle decken Deklarationen, Parameter, private Mitglieder, TypeScript-Typzusicherungen und zulässige reine Typnamen ab. Die gemeinsamen Regeln beschreibt der [Namensstandard des Hosts](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md#bindungsnamen). Übliche Begriffe wie `args`, `db` und LDAP-`dn` sind als eigenständige Namen zulässig. Zusammengesetzte Bezeichner einschließlich übernommener Typen und Methoden schreiben Wörter aus, etwa `DatabaseExecutor`, `createDatabaseExecutor` und `baseDistinguishedName`; eigene APIs verwenden denselben kanonischen Namen in Deklarationen, Exporten und Aufrufern. Reine Umbenennungsaliase für Exporte lassen die Prüfung fehlschlagen. Maßeinheiten (`ms`, `sec`, `px`, `rad`, `deg`) bleiben in zusammengesetzten Namen wie `INVITE_EXPIRY_MS` und `widthPx` abgekürzt; andere Kurzformen werden weiterhin ausgeschrieben.
+- [Host-Standards für Module und Dokumentation](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md)
